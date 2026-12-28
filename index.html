@@ -41,14 +41,56 @@ input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--m
 input:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
 .err{color:var(--no);font-weight:700;margin:12px 0 0}
 progress{width:100%;height:8px;accent-color:var(--ac)}
+/* ---- 可愛版外觀 ---- */
+:root{--bg:#e4f1ff;--dot:#cfe4fb;--card:#fff;--tx:#24345c;--mu:#566791;--ln:#c3d5f0;--ac:#3a5fd0;--acs:#e3ebff;--edge:#2a479f;--sun:#ffd45e;--pink:#ff9db1;--ok:#17734a;--oks:#dcf6e6;--no:#b8324a;--nos:#ffe6ea}
+@media (prefers-color-scheme:dark){:root{--bg:#172038;--dot:#212d4c;--card:#212c49;--tx:#edf2ff;--mu:#aab8dc;--ln:#3d4c74;--ac:#9db8ff;--acs:#2f3f6b;--edge:#6685d6;--ok:#80dcaa;--oks:#1d4036;--no:#ffa0b0;--nos:#4a2636}}
+body{font-family:Huninn,"jf-openhuninn","Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:var(--bg) radial-gradient(var(--dot) 3px,transparent 3.5px) 0 0/28px 28px}
+@media (prefers-color-scheme:dark){.pal{filter:drop-shadow(0 0 1px #dbe6ff) drop-shadow(0 0 1px #dbe6ff)}}
+h1{font-size:1.75rem;line-height:1.3;margin:0}
+.card{border:2px solid var(--ln);border-radius:24px}
+button{border:2px solid var(--ln);border-radius:18px;box-shadow:0 4px 0 var(--ln);transition:transform .1s,box-shadow .1s}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ln)}
+.on{border-color:var(--ac);box-shadow:0 4px 0 var(--ac)}
+.pri{border-color:var(--edge);box-shadow:0 4px 0 var(--edge)}
+.pri:active:not(:disabled){box-shadow:0 1px 0 var(--edge)}
+#start{font-size:1.2rem;padding:12px 34px;margin:0 8px 12px 0}
+.opt b{width:2em;height:2em;line-height:2em;margin:-2px 0;border-radius:50%;background:var(--acs);color:var(--ac);text-align:center;font-size:.9rem}
+.opt.on b{background:var(--sun);color:#4a3600}
+.opt.right{box-shadow:0 4px 0 var(--ok)}.opt.wrong{box-shadow:0 4px 0 var(--no)}
+.tag{border-radius:99px;padding:1px 12px}
+.grid{gap:10px 8px}.grid button{border-radius:14px;box-shadow:none}
+.grid .done{border-color:var(--ac)}.grid .cur{background:var(--sun);color:#4a3600;box-shadow:none;border-color:#d9a514}
+input{border-width:2px;border-radius:16px}
+.hero{display:flex;align-items:center;gap:16px;margin:4px 0 18px}.hero>div{min-width:0}.hero p{margin:6px 0 0}
+.pal{flex:none;width:104px;height:auto;overflow:visible}
+.hero .pal{animation:bob 2.6s ease-in-out infinite}
+.pal .m{display:none}.pal[data-mood=hi] .hi,.pal[data-mood=yay] .yay,.pal[data-mood=ok] .ok,.pal[data-mood=try] .try{display:inline}
+.track{position:relative;height:18px;margin:46px 22px 20px;border-radius:99px;background:var(--card);border:2px solid var(--ln)}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--sun);transition:width .35s}
+.track .pal{position:absolute;bottom:4px;left:0;width:40px;margin-left:-20px;transition:left .35s}
+#bar{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+#cheer{font-size:1.15rem;margin:.2em 0}
+#result .score{font-size:4rem}
+.bit{position:fixed;top:-20px;width:11px;height:16px;border-radius:4px;pointer-events:none;z-index:9;animation:fall 2.8s ease-in forwards}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-2deg)}}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media (max-width:480px){.pal{width:84px}h1{font-size:1.45rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" media="print" onload="this.media='all'">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="palBody" viewBox="0 0 120 132" overflow="visible">
+<path d="M42 112v12M76 112v12" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 8h48l26 26v68a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12V20A12 12 0 0 1 26 8z" fill="#fff" stroke="#24345c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M74 8v16a10 10 0 0 0 10 10h16z" fill="#ffd45e" stroke="#24345c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M30 28h28M30 40h18" stroke="#a9c4f5" stroke-width="5" stroke-linecap="round"/>
+<circle cx="30" cy="77" r="7" fill="#ff9db1"/><circle cx="84" cy="77" r="7" fill="#ff9db1"/></symbol></svg>
 <main>
 <section id="home">
-  <h1>Word 2016 題庫練習</h1>
   <div class="card" id="nojs" style="border-color:var(--no);color:var(--no)"><strong>目前無法作答。</strong>如果一直看到這段文字，表示您正在「預覽」檔案，或瀏覽器版本太舊。請改用 Chrome、Edge 或 Safari 開啟老師提供的網址。</div>
-  <p class="mu">115 學年度商業與管理職群題庫・共 <span id="total"></span> 題・每次 50 題・每題 2 分</p>
+  <div class="hero"><svg class="pal" id="palHome" data-mood="hi" viewBox="0 0 120 132" aria-hidden="true"><use href="#palBody" width="120" height="132"/><g class="m hi"><circle cx="42" cy="65" r="5" fill="#24345c"/><circle cx="72" cy="65" r="5" fill="#24345c"/><path d="M49 76q8 9 16 0M14 80Q2 84 4 94M100 76q14-4 12-20" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="m yay"><path d="M35 67q7-9 14 0M65 67q7-9 14 0M14 74Q0 66 4 52M100 74q14-8 10-22" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 75h20q-1 14-10 14T47 75z" fill="#e8566f" stroke="#24345c" stroke-width="4" stroke-linejoin="round"/></g><g class="m ok"><circle cx="42" cy="65" r="5" fill="#24345c"/><circle cx="72" cy="65" r="5" fill="#24345c"/><path d="M50 77q7 6 14 0M14 80Q2 84 4 94M100 80q12 4 10 14" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="m try"><path d="M35 63l12 4-12 5M79 63l-12 4 12 5M51 80h12M14 78Q0 74 6 60M100 78q14-4 8-18" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div><h1>Word 2016 題庫練習</h1>
+  <p class="mu">115 學年度商業與管理職群題庫・共 <span id="total"></span> 題・每次 50 題・每題 2 分</p></div></div>
   <div class="card" id="outbox" hidden><p id="outboxText" style="margin-top:0"></p><button id="resendHome">重新送出成績</button></div>
   <div class="card">
     <h2>1. 填寫班級座號</h2>
@@ -70,7 +112,8 @@ progress{width:100%;height:8px;accent-color:var(--ac)}
 
 <section id="quiz" hidden>
   <div class="row"><strong id="pos"></strong><span class="mu" id="count"></span><button id="quit">回首頁</button></div>
-  <progress id="bar" max="50" value="0"></progress>
+  <progress id="bar" max="50" value="0" aria-label="作答進度"></progress>
+  <div class="track" aria-hidden="true"><i id="fill"></i><svg class="pal" id="palWalk" data-mood="ok" viewBox="0 0 120 132" aria-hidden="true"><use href="#palBody" width="120" height="132"/><g class="m hi"><circle cx="42" cy="65" r="5" fill="#24345c"/><circle cx="72" cy="65" r="5" fill="#24345c"/><path d="M49 76q8 9 16 0M14 80Q2 84 4 94M100 76q14-4 12-20" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="m yay"><path d="M35 67q7-9 14 0M65 67q7-9 14 0M14 74Q0 66 4 52M100 74q14-8 10-22" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 75h20q-1 14-10 14T47 75z" fill="#e8566f" stroke="#24345c" stroke-width="4" stroke-linejoin="round"/></g><g class="m ok"><circle cx="42" cy="65" r="5" fill="#24345c"/><circle cx="72" cy="65" r="5" fill="#24345c"/><path d="M50 77q7 6 14 0M14 80Q2 84 4 94M100 80q12 4 10 14" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="m try"><path d="M35 63l12 4-12 5M79 63l-12 4 12 5M51 80h12M14 78Q0 74 6 60M100 78q14-4 8-18" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
   <div class="card"><div id="qbox"></div></div>
   <div class="row"><button id="prev">上一題</button><button id="next">下一題</button><button class="pri" id="submit">交卷</button></div>
   <div class="card" id="confirm" hidden>
@@ -81,7 +124,7 @@ progress{width:100%;height:8px;accent-color:var(--ac)}
 </section>
 
 <section id="result" hidden>
-  <div class="card" style="text-align:center"><div class="mu">本次得分</div><div class="score" id="score"></div><div id="summary"></div><p id="sendState" role="status" style="margin-bottom:0"></p><button id="resend" hidden>重新送出成績</button></div>
+  <div class="card" style="text-align:center"><svg class="pal" id="palEnd" data-mood="ok" viewBox="0 0 120 132" aria-hidden="true"><use href="#palBody" width="120" height="132"/><g class="m hi"><circle cx="42" cy="65" r="5" fill="#24345c"/><circle cx="72" cy="65" r="5" fill="#24345c"/><path d="M49 76q8 9 16 0M14 80Q2 84 4 94M100 76q14-4 12-20" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="m yay"><path d="M35 67q7-9 14 0M65 67q7-9 14 0M14 74Q0 66 4 52M100 74q14-8 10-22" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 75h20q-1 14-10 14T47 75z" fill="#e8566f" stroke="#24345c" stroke-width="4" stroke-linejoin="round"/></g><g class="m ok"><circle cx="42" cy="65" r="5" fill="#24345c"/><circle cx="72" cy="65" r="5" fill="#24345c"/><path d="M50 77q7 6 14 0M14 80Q2 84 4 94M100 80q12 4 10 14" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="m try"><path d="M35 63l12 4-12 5M79 63l-12 4 12 5M51 80h12M14 78Q0 74 6 60M100 78q14-4 8-18" fill="none" stroke="#24345c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="mu">本次得分</div><div class="score" id="score"></div><p id="cheer"></p><div id="summary"></div><p id="sendState" role="status" style="margin-bottom:0"></p><button id="resend" hidden>重新送出成績</button></div>
   <div class="seg"><button class="pri" id="redo">重做答錯的題目</button><button id="home2">回首頁</button></div>
   <div class="card"><h2>作答情形（點題號看該題）</h2><div class="grid" id="rsheet"></div></div>
   <div class="seg"><button id="fWrong">只看錯題</button><button id="fAll">看全部題目</button></div>
@@ -279,6 +322,34 @@ $('fAll').onclick=()=>{onlyWrong=false;list()};
 home();
 $('nojs').hidden=true;
 flush();
+</script>
+<script>
+// ---- 可愛版：小紙張角色與加油訊息（只管外觀，不影響計分與成績） ----
+(()=>{
+  const draw0=draw,result0=result,yes0=$('yes').onclick;
+  draw=function(){
+    draw0();
+    const p=$('bar').value/$('bar').max*100;
+    $('fill').style.width=p+'%';$('palWalk').style.left=p+'%';
+    $('palWalk').dataset.mood=p===100?'yay':'ok';
+  };
+  result=function(){
+    result0();
+    const s=parseInt($('score').textContent,10);
+    const [m,t]=s===100?['yay','滿分！太厲害了！']:s>=80?['yay','好棒，快要滿分了！']:s>=60?['ok','不錯喔，把錯題再練一次會更穩。']:['try','先看看錯題，再挑戰一次！'];
+    $('palEnd').dataset.mood=m;$('cheer').textContent=t;
+  };
+  $('yes').onclick=()=>{
+    yes0();
+    if(parseInt($('score').textContent,10)<80||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const c=['#ffd45e','#ff9db1','#7fa2ff','#7fdcae'];
+    for(let i=0;i<50;i++){
+      const b=el('i','bit');
+      b.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};animation-delay:${Math.random()*.7}s;--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg`;
+      document.body.append(b);setTimeout(()=>b.remove(),3800);
+    }
+  };
+})();
 </script>
 </body>
 </html>
