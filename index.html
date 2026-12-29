@@ -111,7 +111,11 @@ input,select{border-width:2px;border-radius:16px}
     <h2>3. 選擇出題方式</h2>
     <div class="seg"><button id="mSeq">順序出題</button><button id="mRnd">亂數出題</button></div>
     <div id="rangeBox"><h2 style="margin-top:18px">4. 選擇題號範圍</h2><div class="seg" id="ranges"></div></div>
-    <p class="mu" id="rndNote">從全部題目中隨機抽出 50 題，順序打亂。</p>
+    <div id="rndBox">
+      <h2 style="margin-top:18px">4. 選擇難度</h2>
+      <div class="seg"><button id="rBase">一般：選項位置不變</button><button id="rAdv">進階：選項也打亂</button></div>
+      <p class="mu" id="rndNote" style="margin-bottom:0"></p>
+    </div>
   </div>
   <button class="pri" id="start">開始作答</button>
   <button id="resume" hidden>繼續上次的作答</button>
@@ -168,6 +172,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 function use(id){bank=BANKS[id]||BANKS.word;Q=bank.Q;byN=new Map(Q.map(q=>[q.n,q]))}
 const multi=q=>q.a.length>1||(bank===BANKS.word&&q.q.includes('哪些'));
 const opt=k=>'('+(bank.abc?'ABCD'[k-1]:k)+')',no=q=>q.l||String(q.n);
+// 進階亂數：r.perm 記住每題選項的顯示順序；作答和計分一律用題庫原本的選項編號
+const fixed=q=>q.o.every(o=>/^[A-E1-4](腳|型(排阻)?)?$/.test(o)); // 選項本身就是 A、B 或 1、2，打亂會和代號混淆
+const mix=ids=>Object.fromEntries(ids.map(n=>byN.get(n)).filter(q=>!fixed(q)).map(q=>[q.n,shuffle(q.o.map((_,i)=>i+1))]));
+const orderOf=q=>(st.run.perm||{})[q.n]||q.o.map((_,i)=>i+1);
 const picked=n=>st.run.ans[n]||[];
 const correct=n=>picked(n).join()===byN.get(n).a.join();
 
@@ -188,10 +196,10 @@ function question(q,label,review){
   const box=el('div'),stem=el('div','stem');
   stem.append(el('span','tag',label),el('span','tag',multi(q)?'複選':'單選'),rich(q.q,q));
   box.append(stem);
-  q.o.forEach((o,i)=>{
-    const k=i+1,b=el('button','opt'),body=el('span'),sel=picked(q.n).includes(k);
+  orderOf(q).forEach((k,i)=>{
+    const o=q.o[k-1],b=el('button','opt'),body=el('span'),sel=picked(q.n).includes(k);
     b.type='button';body.append(rich(o,q));
-    b.append(el('b',null,opt(k)),body);
+    b.append(el('b',null,opt(i+1)),body);
     if(review){
       b.disabled=true;
       const ans=q.a.includes(k);
@@ -224,7 +232,10 @@ function home(){
   $('bankNote').textContent=bank.note;
   $('mSeq').classList.toggle('on',st.mode==='seq');
   $('mRnd').classList.toggle('on',st.mode==='rnd');
-  $('rangeBox').hidden=st.mode!=='seq';$('rndNote').hidden=st.mode!=='rnd';
+  $('rangeBox').hidden=st.mode!=='seq';$('rndBox').hidden=st.mode!=='rnd';
+  $('rBase').classList.toggle('on',!st.adv);$('rAdv').classList.toggle('on',!!st.adv);
+  $('rBase').setAttribute('aria-pressed',!st.adv);$('rAdv').setAttribute('aria-pressed',!!st.adv);
+  $('rndNote').textContent='從全部題目中隨機抽出 50 題，題目順序打亂'+(st.adv?'，每題的選項順序也會打亂。':'，選項位置和題庫相同。');
   $('ranges').replaceChildren();
   for(let f=0;f<Q.length;f+=SEQ){
     const b=el('button',st.from===f?'on':'',`第 ${f+1}–${Math.min(f+SEQ,Q.length)} 題`);
@@ -349,8 +360,13 @@ $('mRnd').onclick=()=>{st.mode='rnd';save();home()};
 $('start').onclick=()=>{
   const w=who();if(!w)return;
   if(st.mode==='seq')begin(Q.slice(st.from,st.from+SEQ).map(q=>q.n),w,`順序 ${st.from+1}–${Math.min(st.from+SEQ,Q.length)}`);
-  else begin(shuffle(Q.map(q=>q.n)).slice(0,RND),w,'亂數');
+  else{
+    const ids=shuffle(Q.map(q=>q.n)).slice(0,RND);
+    if(st.adv)begin(ids,{...w,perm:mix(ids)},'亂數進階');else begin(ids,w,'亂數');
+  }
 };
+$('rBase').onclick=()=>{st.adv=false;save();home()};
+$('rAdv').onclick=()=>{st.adv=true;save();home()};
 $('resend').onclick=$('resendHome').onclick=flush;
 $('resume').onclick=()=>{st.bank=st.run.bank;use(st.bank);save();show('quiz');draw()};
 $('quit').onclick=$('home2').onclick=home;
